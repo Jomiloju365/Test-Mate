@@ -5,7 +5,6 @@ function displayToPage() {
 const studyHours = document.getElementById("studyHours")
 const totalScore = document.getElementById("totalScore")
 const percentage = document.getElementById("percentage")
-const subjectsDisplay = document.getElementById("subjectsDisplay")
 
   
   
@@ -17,20 +16,7 @@ const subjectsDisplay = document.getElementById("subjectsDisplay")
   percentage.textContent = `Average Percentage: ${stats.percentage}%`
 
 
-  for (let i = 0; i < subjects.length; i++) {
-    const subject = subjects[i]
 
-    const subjectDisplay = document.createElement("div")
-    subjectDisplay.classList = "board"
-
-    subjectDisplay.innerHTML = `
-      <p>${subject.subjectName} - ${subject.subjectGrade} - ${subject.rank}</p>
-    `
-
-    subjectsDisplay.appendChild(subjectDisplay)
-    
-  }
-  
 }
 
 
@@ -92,4 +78,3 @@ function renderGuide(){
 displayToPage()
 studyGuide()
 renderGuide()
-
