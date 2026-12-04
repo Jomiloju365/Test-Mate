@@ -35,7 +35,7 @@ function saveSubject(event) {
     grade = 100
   }
   
-  targetGrade = Number(targetGradeInput.value)
+  let targetGrade = Number(targetGradeInput.value)
   if (targetGrade > 100) {
     targetScore = 100
   } else if (targetGrade != 0 && targetGrade < grade) {
