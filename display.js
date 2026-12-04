@@ -81,7 +81,7 @@ function renderGuide(){
       <h2>Subject: ${guide.subject}</h2>
       <h2>Current Grade: ${subject.subjectGrade}</h2>
       <h3>Subject strength: ${guide.rank}</h3>
-      <h2>Target Grade(Specified by ${stats.fullName}): ${subject.targetGrade}</h2>
+      <h2>Target Grade: ${subject.targetGrade}</h2>
       <h2>Recommended Study Time: ${guide.subjectStudyHours}</h2>
     `
 
