@@ -39,7 +39,7 @@ function saveSubject(event) {
   if (targetGrade > 100) {
     targetScore = 100
   } else if (targetGrade != 0 && targetGrade < grade) {
-    alert("Making your target score  less than your score score Test Mate just sets it to 100")
+    alert("Making your target grade  less than your current grade defaults it to 100")
     targetGrade = 100
   } else if (targetGrade == 0) {
     targetGrade = 100
