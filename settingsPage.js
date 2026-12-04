@@ -25,7 +25,9 @@ function renderSubjects() {
     subjectBoard.classList = "board"
     
     subjectBoard.innerHTML = `
-      <p>${subject.subjectName} - ${subject.subjectGrade} - ${subject.rank}</p>
+      <p>${subject.subjectName} - ${subject.subjectGrade} -
+        Target Grade: ${subject.targetGrade} -
+        ${subject.rank}</p>
       <button onclick="deleteConformationPopUp()">Delete</button>
     `
     
@@ -68,26 +70,44 @@ function addSubject(event) {
   
   let subjectName = document.getElementById("subjectName")
   let subjectGrade = document.getElementById("subjectGrade")
+  let targetGradeInput = document.getElementById("targetScore")
   
   let grade = Number(subjectGrade.value)
   if (grade > 100) {
+    alert("Making your grade higher than 100 will automatically set it to 100")
     grade = 100
   }
+  
+  targetGrade = Number(targetGradeInput.value)
+  if (targetGrade > 100) {
+    targetScore = 100
+  } else if (targetGrade != 0 && targetGrade < grade) {
+    alert("Making your target score  less than your score score Test Mate just sets it to 100")
+    targetGrade = 100
+  } else if (targetGrade == 0) {
+    targetGrade = 100
+    alert("Leaving your target Grade empty sets it to 100")
+  }
+  let gap = targetGrade - grade
   
   subjects.push({
     id: Date.now(),
     subjectName: subjectName.value,
     subjectGrade: grade,
     rank: "",
+    targetGrade: targetGrade,
+    subjectGap: gap,
   })
   
   
+  renderSubjects()
   subjectGrade.value = ""
   subjectName.value = ""
+  targetGradeInput.value = ""
   closeAddDialog(event)
   
-  localStorage.setItem("subjects", JSON.stringify(subjects))
-  renderSubjects()
+  localStorage.setItem(subjects, JSON.stringify(subjects))
+  
 }
 subjectAddForm.addEventListener("submit", addSubject)
 addCancelBtn.addEventListener("click", closeAddDialog)

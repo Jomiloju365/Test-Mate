@@ -24,28 +24,54 @@ let subjects = JSON.parse(localStorage.getItem("subjects")) || []
 
 function saveSubject(event) {
   event.preventDefault()
-
+  
   let subjectName = document.getElementById("subjectName")
   let subjectGrade = document.getElementById("subjectGrade")
-
+  let targetGradeInput = document.getElementById("targetScore")
+  
   let grade = Number(subjectGrade.value)
   if (grade > 100) {
-    grade  = 100
+    alert("Making your grade higher than 100 will automatically set it to 100")
+    grade = 100
   }
-
+  
+  targetGrade = Number(targetGradeInput.value)
+  if (targetGrade > 100) {
+    targetScore = 100
+  } else if (targetGrade != 0 && targetGrade < grade) {
+    alert("Making your target score  less than your score score Test Mate just sets it to 100")
+    targetGrade = 100
+  } else if (targetGrade == 0) {
+    targetGrade = 100
+    alert("Leaving your target Grade empty sets it to 100")
+  }
+  let gap = targetGrade - grade
+  
   subjects.push({
     id: Date.now(),
     subjectName: subjectName.value,
     subjectGrade: grade,
     rank: "",
+    targetGrade: targetGrade,
+    subjectGap: gap,
   })
-
-
+  
+  
   renderSubjects()
   subjectGrade.value = ""
   subjectName.value = ""
+  targetGradeInput.value = ""
   closeDialog(event)
+  
+}
 
+function deleteSubject(index) {
+  
+  subjects.splice(index, 1)
+  subjects.splice(index, 1)
+  localStorage.setItem("subjects", JSON.stringify(subjects))
+  
+  window.location.reload()
 }
 
 renderSubjects()
@@ -59,7 +85,7 @@ function renderSubjects() {
     subjectBoard.classList = "board"
     
     subjectBoard.innerHTML = `
-      <p>${subject.subjectName} - ${subject.subjectGrade} - ${subject.rank}</p>
+      <p>${subject.subjectName} - Current Grade: ${subject.subjectGrade} - Target Grade: - ${subject.targetGrade} -  ${subject.rank}</p>
       <button onclick="deleteSubject(${i})">Delete</button>
     `
     
@@ -69,20 +95,13 @@ function renderSubjects() {
 
 
 
- function deleteSubject(index) {
 
-   subjects.splice(index, 1)
-   subjects.splice(index,1)
-  localStorage.setItem("subjects", JSON.stringify(subjects))
-
-  window.location.reload()
-}
 
 
 addBtn.addEventListener("click", openDialog)
 dialogCancelBtn.addEventListener("click", closeDialog)
 subjectForm.addEventListener("submit", saveSubject)
-  
+
 
 //Calculations
 const analyzeBtn = document.getElementById("analyzeBtn")
@@ -91,64 +110,68 @@ const analyzeBtn = document.getElementById("analyzeBtn")
 
 function analyze(event) {
   function totalScore() {
-  let totalScore = JSON.parse(subjects[0].subjectGrade)
-  for (var i = 1; i < subjects.length; i++){
-    totalScore = totalScore + JSON.parse(subjects[i].subjectGrade)
-  }
-  return totalScore
-}
-
-function averagePercentage() {
-  let totalPercentage = totalScore()
-  let averagePercentage = totalPercentage / subjects.length
-  averagePercentage = averagePercentage.toFixed(2)
-  
-  return averagePercentage
-}
-
-function rankSubjects() {
-  for (var i = 0; i < subjects.length; i++) {
-    let determinantGrade = JSON.parse(subjects[i].subjectGrade)
-    let subjectRank =  subjects[i].rank
-    
-    if (determinantGrade > 69) {
-      subjectRank = "🟢 Strong Subject"
-      subjects[i].rank = subjectRank
-    } else if (determinantGrade > 44 ) {
-      subjectRank = "🟡 Average Subject"
-      subjects[i].rank = subjectRank
-    } else if(determinantGrade < 45){
-      subjectRank = "🔴 Weak Subject "
-      subjects[i].rank = subjectRank
+    let totalScore = JSON.parse(subjects[0].subjectGrade)
+    for (var i = 1; i < subjects.length; i++) {
+      totalScore = totalScore + JSON.parse(subjects[i].subjectGrade)
     }
+    return totalScore
+  }
+  
+  function averagePercentage() {
+    let totalPercentage = totalScore()
+    let averagePercentage = totalPercentage / subjects.length
+    averagePercentage = averagePercentage.toFixed(2)
+    
+    return averagePercentage
+  }
+  
+  function rankSubjects() {
+    for (var i = 0; i < subjects.length; i++) {
+      let determinantGrade = JSON.parse(subjects[i].subjectGrade)
+      let subjectRank = subjects[i].rank
+      
+      if (determinantGrade > 69) {
+        subjectRank = "🟢 Strong Subject"
+        subjects[i].rank = subjectRank
+      } else if (determinantGrade > 44) {
+        subjectRank = "🟡 Average Subject"
+        subjects[i].rank = subjectRank
+      } else if (determinantGrade < 45) {
+        subjectRank = "🔴 Weak Subject "
+        subjects[i].rank = subjectRank
+      }
+      localStorage.setItem("subjects", JSON.stringify(subjects))
+      
+      
+    }
+    renderSubjects()
+  }
+  
+  let hoursInput = document.getElementById("studyHoursInput")
+  
+  
+  
+  if (subjects.length > 0) {
+    event.preventDefault()
     localStorage.setItem("subjects", JSON.stringify(subjects))
+    const fullName = document.getElementById("fullNameInput").value
+    const studyHours = document.getElementById("studyHoursInput").value
     
+    let totalDisplayScore = totalScore()
+    let percentageDisplay = averagePercentage()
+    rankSubjects()
+    let stats = {
+      fullName: fullName,
+      studyHours: studyHours,
+      totalScore: totalDisplayScore,
+      percentage: percentageDisplay,
+    }
+    localStorage.setItem("stats", JSON.stringify(stats))
     
+    window.location.href = "displayPage.html"
+  } else {
+    alert("Add at least one subject")
   }
-  renderSubjects()
-}
-
-if(subjects.length > 0){
-  event.preventDefault()
-  localStorage.setItem("subjects", JSON.stringify(subjects))
- const fullName = document.getElementById("fullNameInput").value
-  const studyHours = document.getElementById("studyHoursInput").value
-  
-  let totalDisplayScore = totalScore()
-  let percentageDisplay = averagePercentage()
-  rankSubjects()
-  let stats = {
-    fullName: fullName,
-    studyHours: studyHours,
-    totalScore: totalDisplayScore,
-    percentage: percentageDisplay,
-  }
-  localStorage.setItem("stats", JSON.stringify(stats))
-  
-  window.location.href = "displayPage.html"
-} else{
-  alert("Add at least one subject")
-}
 }
 
 analyzeForm.addEventListener("submit", analyze)

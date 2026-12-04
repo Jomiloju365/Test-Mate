@@ -25,21 +25,27 @@ function studyGuide() {
   const subjects = JSON.parse(localStorage.getItem("subjects")) 
   const stats = JSON.parse(localStorage.getItem("stats"))
  
-  let aimScore = 100 * subjects.length
-  let totalTickets = aimScore - stats.totalScore
-   let studyGuide =  []
+ console.log(subjects)
+  let studyGuide =  []
   
   let studyHours = stats.studyHours
   let studyMinutes = (studyHours * 60)
   console.log(studyMinutes)
   
- for (var i = 0; i < subjects.length; i++) {
-    let subjectTickets = (100 - subjects[i].subjectGrade)
-    let hoursPercentage = (subjectTickets / totalTickets * 100) 
-    let subjectStudyMinutes = (hoursPercentage / 100) * studyMinutes
+  let totalGap = 0
+  
+  for (var i = 0; i < subjects.length; i++) {
+    let subjectGap = subjects[i].subjectGap
+    
+    totalGap = subjectGap + totalGap
+  }
+  
+  // timei = T × (gapi / Σjgapj)
+   for (var i = 0; i < subjects.length; i++) {
+    let subjectStudyMinutes = studyMinutes * (subjects[i].subjectGap / totalGap)
+    
     let subjectStudyHours =  `${Math.floor(subjectStudyMinutes / 60)} hours and ${Math.floor(subjectStudyMinutes % 60)} minutes`
     
-    console.log(subjectStudyHours)
     
     studyGuide.push(
       {
@@ -48,24 +54,35 @@ function studyGuide() {
         rank: subjects[i].rank
       } 
     ) 
-  } 
-  localStorage.setItem("studyGuide", JSON.stringify(studyGuide))
-}
+    
+    localStorage.setItem("studyGuide", JSON.stringify(studyGuide))
+   }
+   
+   //console.log(studyGuide)
+  
+}  
+
 
 function renderGuide(){
   const guideDisplay = document.getElementById("guideDisplay")
   let studyGuide = localStorage.getItem("studyGuide")
   studyGuide = JSON.parse(studyGuide)
+  let subjects = JSON.parse(localStorage.getItem("subjects")) 
+  const stats = JSON.parse(localStorage.getItem("stats"))
+
   
   for (let i = 0; i < studyGuide.length; i++) {
     const guide = studyGuide[i]
-
+    const subject = subjects[i]
     const guideCard = document.createElement("div")
     guideCard.classList = "guideCard"
 
     guideCard.innerHTML = `
       <h2>Subject: ${guide.subject}</h2>
+      <h2>Current Grade: ${subject.subjectGrade}</h2>
       <h3>Subject strength: ${guide.rank}</h3>
+      <h2>Target Grade(Specified by ${stats.fullName}): ${subject.targetGrade}</h2>
+      <h2>Gap: ${subject.subjectGap}</h2>
       <p>Recommended study time: ${guide.subjectStudyHours}</p>
     `
 
