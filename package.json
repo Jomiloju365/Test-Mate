@@ -1,1 +1,21 @@
-{}
+{
+  "name": "test-mate",
+  "version": "1.0.0",
+  "description": "📚 Test Mate",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jomiloju365/Test-Mate.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Jomiloju365/Test-Mate/issues"
+  },
+  "homepage": "https://github.com/Jomiloju365/Test-Mate#readme"
+}
