@@ -5,6 +5,7 @@
   "display": "standalone",
   "background_color": "#000",
   "theme_color": "#000",
+  "description": "Test Mate is a student study companion for tracking academic progress, managing subjects and building consistent study habits.",
   "icons": [
     {
       "src": "./icon-192.png",
