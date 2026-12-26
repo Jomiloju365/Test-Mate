@@ -22,12 +22,13 @@ function closeDialog(event) {
 //subject saving function
 let subjects = JSON.parse(localStorage.getItem("subjects")) || []
 
-function saveSubject(event) {
+async function saveSubject(event) {
   event.preventDefault()
   
   let subjectName = document.getElementById("subjectName")
   let subjectGrade = document.getElementById("subjectGrade")
   let targetGradeInput = document.getElementById("targetScore")
+  let targetRecDialog = document.getElementById("targetRecDialog")
   
   let grade = Number(subjectGrade.value)
   if (grade > 100) {
@@ -35,9 +36,10 @@ function saveSubject(event) {
     grade = 100
   }
   
+  
   let targetGrade = Number(targetGradeInput.value)
   if (targetGrade > 100) {
-    targetScore = 100
+    targetGrade = 100
   } else if (targetGrade != 0 && targetGrade < grade) {
     alert("Making your target grade  less than your current grade defaults it to 100")
     targetGrade = 100
@@ -45,6 +47,36 @@ function saveSubject(event) {
     targetGrade = 100
     alert("Leaving your target Grade empty sets it to 100")
   }
+  
+  function recTarget() {
+  let acceptRecBtn = document
+    .getElementById("acceptRec")
+  let declineRecBtn = document
+    .getElementById("declineRec")
+  
+  targetRecDialog.showModal()
+  
+  return new Promise((resolve) => {
+    
+    acceptRecBtn.onclick = () => {
+      targetRecDialog.close()
+      resolve(70)
+    }
+    
+    declineRecBtn.onclick = () => {
+      targetRecDialog.close()
+      resolve(targetGrade)
+    }
+    
+  })
+}
+    
+    if (targetGrade < 70) {
+      targetGrade = await recTarget()
+    } else if (targetGrade >= 70) {
+      alert("Nice Target!")
+    }
+  
   let gap = targetGrade - grade
   
   subjects.push({
