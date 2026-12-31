@@ -332,11 +332,11 @@ dialog h2 {
 }
 
 #finalDelete {
-  background: var(--danger);
+  background: var(--primary);
 }
 
 #finalDelete:hover {
-  background: #dc2626;
+  background: var(--primary-hover);
 }
 
 /* Selection */
